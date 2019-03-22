@@ -1,1 +1,1 @@
-Welcome to the Educational-management wiki!
+这里是一个索引，用来链接所有的周记，相当于目录，开发结束后再完善。
