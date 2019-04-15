@@ -29,9 +29,9 @@
  Target Server Version : 80013
  File Encoding         : 65001
 
- Date: 14/04/2019 21:29:29
+ Date: 15/04/2019 13:45:10
 
- 导出 高谦，今后如果修改数据库，包括添加数据，导出sql 文件替换下面的内容
+ 修改了scheduling 表中的cno 和sno 的类型（varchar -> int)
 */
 
 SET NAMES utf8mb4;
@@ -172,16 +172,17 @@ CREATE TABLE `question_student`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `schedule_major`;
 CREATE TABLE `schedule_major`  (
-  `semesterid` int(11) NULL DEFAULT NULL,
-  `cno` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
+  `semesterid` int(11) NOT NULL,
+  `cno` int(11) NOT NULL,
   `majorid` int(11) NULL DEFAULT NULL,
-  `grade` int(4) NULL DEFAULT NULL
+  `grade` int(4) NULL DEFAULT NULL,
+  PRIMARY KEY (`semesterid`, `cno`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of schedule_major
 -- ----------------------------
-INSERT INTO `schedule_major` VALUES (1, '1', 1, NULL);
+INSERT INTO `schedule_major` VALUES (1, 1, 1, NULL);
 
 -- ----------------------------
 -- Table structure for scheduling
@@ -189,8 +190,8 @@ INSERT INTO `schedule_major` VALUES (1, '1', 1, NULL);
 DROP TABLE IF EXISTS `scheduling`;
 CREATE TABLE `scheduling`  (
   `semesterid` int(50) NOT NULL COMMENT '学期id',
-  `cno` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '课程号',
-  `tno` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '上课老师',
+  `cno` int(11) NOT NULL COMMENT '课程号',
+  `tno` int(11) NOT NULL COMMENT '上课老师',
   `status` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '课程状态（停开，开设）',
   `capacity` int(11) NULL DEFAULT NULL COMMENT '课程容量',
   `address` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '上课地点',
@@ -203,9 +204,9 @@ CREATE TABLE `scheduling`  (
 -- ----------------------------
 -- Records of scheduling
 -- ----------------------------
-INSERT INTO `scheduling` VALUES (1, '1', '1', '1', 100, 'A-阶103', '', '大三', '这是时间');
-INSERT INTO `scheduling` VALUES (1, '2', '2', '1', 150, 'B-阶104', NULL, '大二', '周五');
-INSERT INTO `scheduling` VALUES (1, '3', '3', '1', 250, '图书馆', NULL, '大一', '周四');
+INSERT INTO `scheduling` VALUES (1, 1, 1000000000, '1', 100, 'A-阶103', '', '大三', '这是时间');
+INSERT INTO `scheduling` VALUES (1, 2, 1000000001, '1', 150, 'B-阶104', NULL, '大二', '周五');
+INSERT INTO `scheduling` VALUES (1, 3, 1000000002, '1', 250, '图书馆', NULL, '大一', '周四');
 
 -- ----------------------------
 -- Table structure for select_course
@@ -286,9 +287,9 @@ CREATE TABLE `teacher`  (
 -- ----------------------------
 -- Records of teacher
 -- ----------------------------
-INSERT INTO `teacher` VALUES (1, '杨卫星', '女', '10086', 'mail', 1, '图书馆', '讲师');
-INSERT INTO `teacher` VALUES (2, '王一多', '男', '10088', 'mail', 1, '办公室', '讲师');
-INSERT INTO `teacher` VALUES (3, '陈雪峰', '女', '10010', 'mail', 2, '英语调研室', '讲师');
+INSERT INTO `teacher` VALUES (1000000000, '杨卫星', '女', '10086', 'mail', 1, '图书馆', '讲师');
+INSERT INTO `teacher` VALUES (1000000001, '王一多', '男', '10088', 'mail', 1, '办公室', '讲师');
+INSERT INTO `teacher` VALUES (1000000002, '陈雪峰', '女', '10010', 'mail', 2, '英语调研室', '讲师');
 
 -- ----------------------------
 -- Table structure for user
@@ -308,6 +309,7 @@ CREATE TABLE `user`  (
 INSERT INTO `user` VALUES (2016014302, '19970329', 0, 1);
 
 SET FOREIGN_KEY_CHECKS = 1;
+
 
 
 ```
