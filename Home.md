@@ -29,9 +29,9 @@
  Target Server Version : 80013
  File Encoding         : 65001
 
- Date: 15/04/2019 13:45:10
+ Date: 17/04/2019 00:00:11
 
- 修改了scheduling 表中的cno 和sno 的类型（varchar -> int)
+ 增加了一些数据，给学生表中增加了学院的标识，其他不变，不会影响其他子系统。
 */
 
 SET NAMES utf8mb4;
@@ -204,9 +204,9 @@ CREATE TABLE `scheduling`  (
 -- ----------------------------
 -- Records of scheduling
 -- ----------------------------
-INSERT INTO `scheduling` VALUES (1, 1, 1000000000, '1', 100, 'A-阶103', '', '大三', '这是时间');
-INSERT INTO `scheduling` VALUES (1, 2, 1000000001, '1', 150, 'B-阶104', NULL, '大二', '周五');
-INSERT INTO `scheduling` VALUES (1, 3, 1000000002, '1', 250, '图书馆', NULL, '大一', '周四');
+INSERT INTO `scheduling` VALUES (1, 1, 1000000000, '1', 100, 'A-阶103', '', '大三', '(1-4,5,1-3)');
+INSERT INTO `scheduling` VALUES (1, 2, 1000000001, '1', 150, 'B-阶104', NULL, '大二', '(8-10,5,11-13)');
+INSERT INTO `scheduling` VALUES (1, 3, 1000000002, '1', 250, '图书馆', NULL, '大一', '(8-10,4,11-13)');
 
 -- ----------------------------
 -- Table structure for select_course
@@ -218,16 +218,14 @@ CREATE TABLE `select_course`  (
   `cno` int(11) NOT NULL COMMENT '课程号',
   `grade` int(11) NULL DEFAULT NULL COMMENT '总成绩',
   `detail` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '成绩分布，百分号分隔开每一个得分项',
+  `type` int(11) NULL DEFAULT NULL COMMENT '课程类别 0 是必修，1是选修 2 是通识课程',
   PRIMARY KEY (`semesterid`, `sno`, `cno`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of select_course
 -- ----------------------------
-INSERT INTO `select_course` VALUES (1, 666, 2, 3, '80,90,95');
-INSERT INTO `select_course` VALUES (1, 666, 3, NULL, NULL);
-INSERT INTO `select_course` VALUES (1, 666, 4, NULL, NULL);
-INSERT INTO `select_course` VALUES (1, 2016014302, 1, NULL, NULL);
+INSERT INTO `select_course` VALUES (1, 2016014302, 1, 95, NULL, 0);
 
 -- ----------------------------
 -- Table structure for semester
@@ -239,12 +237,12 @@ CREATE TABLE `semester`  (
   `end` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '学年结束年',
   `semester` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '1,2,3 学期',
   PRIMARY KEY (`semesterid`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of semester
 -- ----------------------------
-INSERT INTO `semester` VALUES (1, '12', '20', '1');
+INSERT INTO `semester` VALUES (1, '2016', '2017', '1');
 
 -- ----------------------------
 -- Table structure for student
@@ -260,13 +258,15 @@ CREATE TABLE `student`  (
   `phone` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
   `grade` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '年级',
   `majorid` int(11) NULL DEFAULT NULL COMMENT '专业id，和专业对应',
+  `college` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '学院名称',
+  `collegeid` int(11) NULL DEFAULT NULL COMMENT '学院id',
   PRIMARY KEY (`sno`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of student
 -- ----------------------------
-INSERT INTO `student` VALUES (2016014302, '高谦', '男', '计算机科学与技术', '计科1601', '2016', '15801209263', NULL, 1);
+INSERT INTO `student` VALUES (2016014302, '高谦', '男', '计算机科学与技术', '计科1601', '2016', '15801209263', NULL, 1, '信息科学与技术学院', 1);
 
 -- ----------------------------
 -- Table structure for teacher
