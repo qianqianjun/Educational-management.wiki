@@ -19,18 +19,17 @@
 /*
  Navicat Premium Data Transfer
 
- Source Server         : mysql8：3308
+ Source Server         : 111
  Source Server Type    : MySQL
- Source Server Version : 80013
- Source Host           : localhost:3308
+ Source Server Version : 100137
+ Source Host           : 127.0.0.1:3306
  Source Schema         : school
 
  Target Server Type    : MySQL
- Target Server Version : 80013
+ Target Server Version : 100137
  File Encoding         : 65001
 
- Date: 17/04/2019 19:46:28
- 冰语大佬他真的是个大佬，本次改表听从大佬的建议
+ Date: 17/04/2019 22:08:21
 */
 
 SET NAMES utf8mb4;
@@ -218,7 +217,7 @@ CREATE TABLE `select_course`  (
   `semesterid` int(11) NOT NULL COMMENT '学期id',
   `sno` int(11) NOT NULL COMMENT '学号',
   `cno` int(11) NOT NULL COMMENT '课程号',
-  `grade` int(11) NULL DEFAULT NULL COMMENT '总成绩',
+  `totalscore` int(11) NULL DEFAULT NULL COMMENT '总成绩',
   `detail` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '成绩分布，百分号分隔开每一个得分项',
   `type` int(11) NULL DEFAULT NULL COMMENT '课程类别 0 是必修，1是选修 2 是通识课程',
   PRIMARY KEY (`semesterid`, `sno`, `cno`) USING BTREE
@@ -227,6 +226,8 @@ CREATE TABLE `select_course`  (
 -- ----------------------------
 -- Records of select_course
 -- ----------------------------
+INSERT INTO `select_course` VALUES (1, 2016014274, 1, 88, NULL, 0);
+INSERT INTO `select_course` VALUES (1, 2016014274, 2, 88, NULL, 0);
 INSERT INTO `select_course` VALUES (1, 2016014302, 1, 95, NULL, 0);
 
 -- ----------------------------
@@ -239,12 +240,13 @@ CREATE TABLE `semester`  (
   `end` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '学年结束年',
   `semester` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '1,2,3 学期',
   PRIMARY KEY (`semesterid`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of semester
 -- ----------------------------
 INSERT INTO `semester` VALUES (1, '2016', '2017', '1');
+INSERT INTO `semester` VALUES (2, '2016', '2017', '2');
 
 -- ----------------------------
 -- Table structure for student
@@ -268,6 +270,7 @@ CREATE TABLE `student`  (
 -- ----------------------------
 -- Records of student
 -- ----------------------------
+INSERT INTO `student` VALUES (2016014274, '王艺琳', '女', '计算机科学与技术', '计科1601', '2016', '12345678910', NULL, 1, '信息科学与技术学院', 1);
 INSERT INTO `student` VALUES (2016014302, '高谦', '男', '计算机科学与技术', '计科1601', '2016', '15801209263', NULL, 1, '信息科学与技术学院', 1);
 
 -- ----------------------------
@@ -308,11 +311,10 @@ CREATE TABLE `user`  (
 -- ----------------------------
 -- Records of user
 -- ----------------------------
+INSERT INTO `user` VALUES (2016014274, '123456', 0, 1);
 INSERT INTO `user` VALUES (2016014302, '19970329', 0, 1);
 
 SET FOREIGN_KEY_CHECKS = 1;
-
-
 
 
 ```
