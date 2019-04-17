@@ -29,9 +29,8 @@
  Target Server Version : 80013
  File Encoding         : 65001
 
- Date: 17/04/2019 00:00:11
-
- 增加了一些数据，给学生表中增加了学院的标识，其他不变，不会影响其他子系统。
+ Date: 17/04/2019 19:46:28
+ 冰语大佬他真的是个大佬，本次改表听从大佬的建议
 */
 
 SET NAMES utf8mb4;
@@ -98,18 +97,21 @@ INSERT INTO `major` VALUES (2, 1, '2');
 -- ----------------------------
 DROP TABLE IF EXISTS `planning`;
 CREATE TABLE `planning`  (
-  `semesterid` int(50) NULL DEFAULT NULL,
-  `majorid` int(11) NULL DEFAULT NULL,
-  `grade` int(4) NULL DEFAULT NULL,
-  `cno` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
-  `ifopen` tinyint(1) NULL DEFAULT NULL
+  `semesterid` int(11) NOT NULL COMMENT '学期',
+  `majorid` int(11) NOT NULL COMMENT '专业id',
+  `grade` int(11) NOT NULL COMMENT '年级',
+  `cno` int(11) NOT NULL COMMENT '课程号',
+  `credit` int(11) NULL DEFAULT NULL COMMENT '学分',
+  `ifopen` int(11) NULL DEFAULT NULL COMMENT '是不是开',
+  `type` int(11) NULL DEFAULT NULL COMMENT '课程类别：0必修，1选修，3通识',
+  PRIMARY KEY (`semesterid`, `majorid`, `grade`, `cno`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of planning
 -- ----------------------------
-INSERT INTO `planning` VALUES (1, 1, 1, '1', 1);
-INSERT INTO `planning` VALUES (1, 1, 1, '2', 1);
+INSERT INTO `planning` VALUES (1, 1, 1, 1, NULL, 1, NULL);
+INSERT INTO `planning` VALUES (1, 1, 1, 2, NULL, 1, NULL);
 
 -- ----------------------------
 -- Table structure for power
@@ -309,6 +311,7 @@ CREATE TABLE `user`  (
 INSERT INTO `user` VALUES (2016014302, '19970329', 0, 1);
 
 SET FOREIGN_KEY_CHECKS = 1;
+
 
 
 
