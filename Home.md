@@ -17,6 +17,7 @@
 
 ```sql
 /*
+ /*
  Navicat Premium Data Transfer
 
  Source Server         : mysql8：3308
@@ -29,7 +30,7 @@
  Target Server Version : 80013
  File Encoding         : 65001
 
- Date: 20/04/2019 19:11:22
+ Date: 20/04/2019 20:34:11
 */
 
 SET NAMES utf8mb4;
@@ -54,6 +55,7 @@ CREATE TABLE `college`  (
 INSERT INTO `college` VALUES (1, '信息科学与技术学院', '10086', '信息科学与技术学院成立于2000年3月，由原自动化系和计算机系合并而成。学院下设4个系：自动化系、测控技术系、计算机系、信息工程系；', '北京市朝阳区北三环东路15号北京化工大学信息学院楼');
 INSERT INTO `college` VALUES (2, '化学工程学院', '1008611', '化工学院的简介', '化工学院楼');
 INSERT INTO `college` VALUES (3, '材料科学与技术学院', '10010', '材料学院简介', '材料学院楼');
+INSERT INTO `college` VALUES (4, '理学院', '10088', '理学院简介', '理学院楼');
 
 -- ----------------------------
 -- Table structure for course
@@ -185,6 +187,8 @@ CREATE TABLE `schedule_major`  (
 -- Records of schedule_major
 -- ----------------------------
 INSERT INTO `schedule_major` VALUES (1, 1, 1, NULL);
+INSERT INTO `schedule_major` VALUES (1, 2, 1, NULL);
+INSERT INTO `schedule_major` VALUES (1, 3, 1, NULL);
 
 -- ----------------------------
 -- Table structure for scheduling
@@ -206,9 +210,9 @@ CREATE TABLE `scheduling`  (
 -- ----------------------------
 -- Records of scheduling
 -- ----------------------------
-INSERT INTO `scheduling` VALUES (1, 1, 1000000000, '1', 100, 'A-阶103', '', '大三', '(1-4,5,1-3)');
-INSERT INTO `scheduling` VALUES (1, 2, 1000000001, '1', 150, 'B-阶104', NULL, '大二', '(8-10,5,11-13)');
-INSERT INTO `scheduling` VALUES (1, 3, 1000000002, '1', 250, '图书馆', NULL, '大一', '(8-10,4,11-13)');
+INSERT INTO `scheduling` VALUES (1, 1, 1000000000, '1', 99, 'A-阶103', '', '大三', '(1-4,5,1-3)');
+INSERT INTO `scheduling` VALUES (1, 2, 1000000001, '1', 149, 'B-阶104', NULL, '大二', '(8-10,5,11-13)');
+INSERT INTO `scheduling` VALUES (1, 3, 1000000002, '1', 249, '图书馆', NULL, '大一', '(8-10,4,11-13)');
 
 -- ----------------------------
 -- Table structure for select_course
@@ -228,8 +232,8 @@ CREATE TABLE `select_course`  (
 -- ----------------------------
 INSERT INTO `select_course` VALUES (1, 2016014274, 1, 88, NULL);
 INSERT INTO `select_course` VALUES (1, 2016014274, 2, 88, NULL);
-INSERT INTO `select_course` VALUES (1, 2016014302, 1, 100, NULL);
-INSERT INTO `select_course` VALUES (1, 2016014302, 2, 98, NULL);
+INSERT INTO `select_course` VALUES (1, 2016014302, 1, NULL, NULL);
+INSERT INTO `select_course` VALUES (1, 2016014302, 2, NULL, NULL);
 INSERT INTO `select_course` VALUES (1, 2016014302, 3, NULL, NULL);
 
 -- ----------------------------
@@ -316,5 +320,6 @@ INSERT INTO `user` VALUES (2016014274, '123456', 0, 1);
 INSERT INTO `user` VALUES (2016014302, '19970329', 0, 1);
 
 SET FOREIGN_KEY_CHECKS = 1;
+
 
 ```
