@@ -17,20 +17,19 @@
 
 ```sql
 /*
- /*
  Navicat Premium Data Transfer
 
- Source Server         : mysql8：3308
+ Source Server         : mysql8
  Source Server Type    : MySQL
  Source Server Version : 80013
- Source Host           : localhost:3308
+ Source Host           : localhost:3306
  Source Schema         : school
 
  Target Server Type    : MySQL
  Target Server Version : 80013
  File Encoding         : 65001
 
- Date: 20/04/2019 20:34:11
+ Date: 28/04/2019 22:53:42
 */
 
 SET NAMES utf8mb4;
@@ -55,7 +54,6 @@ CREATE TABLE `college`  (
 INSERT INTO `college` VALUES (1, '信息科学与技术学院', '10086', '信息科学与技术学院成立于2000年3月，由原自动化系和计算机系合并而成。学院下设4个系：自动化系、测控技术系、计算机系、信息工程系；', '北京市朝阳区北三环东路15号北京化工大学信息学院楼');
 INSERT INTO `college` VALUES (2, '化学工程学院', '1008611', '化工学院的简介', '化工学院楼');
 INSERT INTO `college` VALUES (3, '材料科学与技术学院', '10010', '材料学院简介', '材料学院楼');
-INSERT INTO `college` VALUES (4, '理学院', '10088', '理学院简介', '理学院楼');
 
 -- ----------------------------
 -- Table structure for course
@@ -111,9 +109,8 @@ CREATE TABLE `planning`  (
 -- ----------------------------
 -- Records of planning
 -- ----------------------------
-INSERT INTO `planning` VALUES (1, 1, 1, 1, NULL, 1, 0);
-INSERT INTO `planning` VALUES (1, 1, 1, 2, NULL, 1, 1);
-INSERT INTO `planning` VALUES (1, 1, 1, 3, NULL, 1, 2);
+INSERT INTO `planning` VALUES (1, 1, 1, 1, NULL, 1, NULL);
+INSERT INTO `planning` VALUES (1, 1, 1, 2, NULL, 1, NULL);
 
 -- ----------------------------
 -- Table structure for power
@@ -178,17 +175,16 @@ DROP TABLE IF EXISTS `schedule_major`;
 CREATE TABLE `schedule_major`  (
   `semesterid` int(11) NOT NULL,
   `cno` int(11) NOT NULL,
-  `majorid` int(11) NULL DEFAULT NULL,
+  `majorid` int(11) NOT NULL,
   `grade` int(4) NULL DEFAULT NULL,
-  PRIMARY KEY (`semesterid`, `cno`) USING BTREE
+  PRIMARY KEY (`semesterid`, `cno`, `majorid`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of schedule_major
 -- ----------------------------
-INSERT INTO `schedule_major` VALUES (1, 1, 1, NULL);
-INSERT INTO `schedule_major` VALUES (1, 2, 1, NULL);
-INSERT INTO `schedule_major` VALUES (1, 3, 1, NULL);
+INSERT INTO `schedule_major` VALUES (1, 1, 1, 1);
+INSERT INTO `schedule_major` VALUES (1, 2, 1, 1);
 
 -- ----------------------------
 -- Table structure for scheduling
@@ -202,7 +198,7 @@ CREATE TABLE `scheduling`  (
   `capacity` int(11) NULL DEFAULT NULL COMMENT '课程容量',
   `address` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '上课地点',
   `percent` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '分数占比，百分号分隔没每个比例因子',
-  `major_grade` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '专业的年级',
+  `major_grade` int(11) NULL DEFAULT NULL COMMENT '专业的年级',
   `course_time` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '(startweek-endweek,weekday,coursestarttime-courseendtime) -> (startweek-endweek,weekday,coursestarttime-courseendtime);(startweek-endweek,weekday,coursestarttime-courseendtime)',
   PRIMARY KEY (`semesterid`, `cno`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Dynamic;
@@ -210,9 +206,9 @@ CREATE TABLE `scheduling`  (
 -- ----------------------------
 -- Records of scheduling
 -- ----------------------------
-INSERT INTO `scheduling` VALUES (1, 1, 1000000000, '1', 99, 'A-阶103', '', '大三', '(1-4,5,1-3)');
-INSERT INTO `scheduling` VALUES (1, 2, 1000000001, '1', 149, 'B-阶104', NULL, '大二', '(8-10,5,11-13)');
-INSERT INTO `scheduling` VALUES (1, 3, 1000000002, '1', 249, '图书馆', NULL, '大一', '(8-10,4,11-13)');
+INSERT INTO `scheduling` VALUES (1, 1, 1000000000, '', 150, '123', NULL, NULL, '(1-8,1,1-3);(1-16,5,1-3)');
+INSERT INTO `scheduling` VALUES (1, 2, 1000000001, '', 150, '111', NULL, NULL, '(1-1,3,1-3)');
+INSERT INTO `scheduling` VALUES (1, 3, 1000000002, '1', 250, '图书馆', NULL, 1, '(8-10,4,11-13)');
 
 -- ----------------------------
 -- Table structure for select_course
@@ -224,17 +220,16 @@ CREATE TABLE `select_course`  (
   `cno` int(11) NOT NULL COMMENT '课程号',
   `totalscore` int(11) NULL DEFAULT NULL COMMENT '总成绩',
   `detail` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '成绩分布，百分号分隔开每一个得分项',
+  `type` int(11) NULL DEFAULT NULL COMMENT '课程类别 0 是必修，1是选修 2 是通识课程',
   PRIMARY KEY (`semesterid`, `sno`, `cno`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of select_course
 -- ----------------------------
-INSERT INTO `select_course` VALUES (1, 2016014274, 1, 88, NULL);
-INSERT INTO `select_course` VALUES (1, 2016014274, 2, 88, NULL);
-INSERT INTO `select_course` VALUES (1, 2016014302, 1, NULL, NULL);
-INSERT INTO `select_course` VALUES (1, 2016014302, 2, NULL, NULL);
-INSERT INTO `select_course` VALUES (1, 2016014302, 3, NULL, NULL);
+INSERT INTO `select_course` VALUES (1, 2016014274, 1, 88, NULL, 0);
+INSERT INTO `select_course` VALUES (1, 2016014274, 2, 88, NULL, 0);
+INSERT INTO `select_course` VALUES (1, 2016014302, 1, 95, NULL, 0);
 
 -- ----------------------------
 -- Table structure for semester
@@ -320,6 +315,5 @@ INSERT INTO `user` VALUES (2016014274, '123456', 0, 1);
 INSERT INTO `user` VALUES (2016014302, '19970329', 0, 1);
 
 SET FOREIGN_KEY_CHECKS = 1;
-
 
 ```
