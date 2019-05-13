@@ -19,17 +19,17 @@
 /*
  Navicat Premium Data Transfer
 
- Source Server         : mysql8
+ Source Server         : mysql8：3308
  Source Server Type    : MySQL
  Source Server Version : 80013
- Source Host           : localhost:3306
+ Source Host           : localhost:3308
  Source Schema         : school
 
  Target Server Type    : MySQL
  Target Server Version : 80013
  File Encoding         : 65001
 
- Date: 28/04/2019 22:53:42
+ Date: 13/05/2019 20:04:12
 */
 
 SET NAMES utf8mb4;
@@ -74,6 +74,8 @@ CREATE TABLE `course`  (
 INSERT INTO `course` VALUES (1, '高等数学', '信息科学与技术学院', '高等数学是由微积分学，较深入的代数学、几何学以及它们之间的交叉内容所形成的一门基础学科。主要内容包括：数列、极限、微积分、空间解析几何与线性代数、级数、常微分方程。工科、理科、财经类研究生考试的基础科目。', '1');
 INSERT INTO `course` VALUES (2, '线性代数', '信息科学与技术学院', '线性代数很有用的', '1');
 INSERT INTO `course` VALUES (3, '大学英语C', '理学院', '大学英语，容易又有趣', '1');
+INSERT INTO `course` VALUES (123, '技术经济学', '信息科学与技术学院', '1234', 'true');
+INSERT INTO `course` VALUES (214354, '技术经济学', '信息科学与技术学院', '12345', 'true');
 
 -- ----------------------------
 -- Table structure for major
@@ -109,8 +111,10 @@ CREATE TABLE `planning`  (
 -- ----------------------------
 -- Records of planning
 -- ----------------------------
-INSERT INTO `planning` VALUES (1, 1, 1, 1, NULL, 1, NULL);
-INSERT INTO `planning` VALUES (1, 1, 1, 2, NULL, 1, NULL);
+INSERT INTO `planning` VALUES (1, 1, 1, 1, NULL, 1, 1);
+INSERT INTO `planning` VALUES (1, 1, 1, 2, NULL, 1, 2);
+INSERT INTO `planning` VALUES (1, 1, 1, 3, NULL, 1, 3);
+INSERT INTO `planning` VALUES (1, 1, 1, 214354, NULL, 1, 1);
 
 -- ----------------------------
 -- Table structure for power
@@ -125,7 +129,7 @@ CREATE TABLE `power`  (
 -- ----------------------------
 -- Records of power
 -- ----------------------------
-INSERT INTO `power` VALUES (1, NULL, NULL);
+INSERT INTO `power` VALUES (1, 1, 1);
 
 -- ----------------------------
 -- Table structure for question
@@ -185,6 +189,7 @@ CREATE TABLE `schedule_major`  (
 -- ----------------------------
 INSERT INTO `schedule_major` VALUES (1, 1, 1, 1);
 INSERT INTO `schedule_major` VALUES (1, 2, 1, 1);
+INSERT INTO `schedule_major` VALUES (1, 214354, 1, 1);
 
 -- ----------------------------
 -- Table structure for scheduling
@@ -206,9 +211,10 @@ CREATE TABLE `scheduling`  (
 -- ----------------------------
 -- Records of scheduling
 -- ----------------------------
-INSERT INTO `scheduling` VALUES (1, 1, 1000000000, '', 150, '123', NULL, NULL, '(1-8,1,1-3);(1-16,5,1-3)');
-INSERT INTO `scheduling` VALUES (1, 2, 1000000001, '', 150, '111', NULL, NULL, '(1-1,3,1-3)');
+INSERT INTO `scheduling` VALUES (1, 1, 1000000000, '1', 150, '', NULL, 1, '(1-18,4,1-3)');
+INSERT INTO `scheduling` VALUES (1, 2, 1000000001, '1', 149, '111', NULL, 1, '(1-1,1,1-3)');
 INSERT INTO `scheduling` VALUES (1, 3, 1000000002, '1', 250, '图书馆', NULL, 1, '(8-10,4,11-13)');
+INSERT INTO `scheduling` VALUES (1, 214354, 2014014302, '1', 149, '1234', '2,3,5', 1, '(1-9,5,11-13)');
 
 -- ----------------------------
 -- Table structure for select_course
@@ -227,9 +233,11 @@ CREATE TABLE `select_course`  (
 -- ----------------------------
 -- Records of select_course
 -- ----------------------------
-INSERT INTO `select_course` VALUES (1, 2016014274, 1, 88, NULL, 0);
-INSERT INTO `select_course` VALUES (1, 2016014274, 2, 88, NULL, 0);
-INSERT INTO `select_course` VALUES (1, 2016014302, 1, 95, NULL, 0);
+INSERT INTO `select_course` VALUES (1, 2016014274, 2, NULL, NULL, NULL);
+INSERT INTO `select_course` VALUES (1, 2016014274, 123, NULL, NULL, NULL);
+INSERT INTO `select_course` VALUES (1, 2016014274, 214354, NULL, NULL, NULL);
+INSERT INTO `select_course` VALUES (1, 2016014302, 1, NULL, NULL, NULL);
+INSERT INTO `select_course` VALUES (1, 2016014302, 2, NULL, NULL, NULL);
 
 -- ----------------------------
 -- Table structure for semester
@@ -270,8 +278,28 @@ CREATE TABLE `student`  (
 -- ----------------------------
 -- Records of student
 -- ----------------------------
-INSERT INTO `student` VALUES (2016014274, '王艺琳', '女', '计算机科学与技术', '计科1601', '2016', '12345678910', NULL, 1, '信息科学与技术学院', 1);
-INSERT INTO `student` VALUES (2016014302, '高谦', '男', '计算机科学与技术', '计科1601', '2016', '15801209263', NULL, 1, '信息科学与技术学院', 1);
+INSERT INTO `student` VALUES (2016013001, '彭万里', '男', '金融', '金1601', '2016', '13113109809', '2016', 2, '金融学院', 2);
+INSERT INTO `student` VALUES (2016013002, '高大山', '男', '计算机', '计1702', '2016', '13113109809', '2016', 1, '信息学院', 1);
+INSERT INTO `student` VALUES (2016013003, '谢大海', '男', '计算机', '计1601', '2016', '13113109809', '2016', 1, '信息学院', 1);
+INSERT INTO `student` VALUES (2016013004, '马宏宇', '男', '计算机', '计1701', '2016', '13113109809', '2016', 1, '金融学院', 2);
+INSERT INTO `student` VALUES (2016013005, '林莽', '男', '金融', '金1601', '2016', '13113109809', '2016', 2, '金融学院', 2);
+INSERT INTO `student` VALUES (2016013006, '黄强辉', '男', '计算机', '计1601', '2016', '13113109809', '2016', 1, '信息学院', 1);
+INSERT INTO `student` VALUES (2016014007, '光头强', '男', '自动化', '自1501', '2016', '13113109809', '2016', 3, '信息学院', 1);
+INSERT INTO `student` VALUES (2016014008, '熊大', '男', '自动化', '自1601', '2016', '13113109809', '2016', 3, '信息学院', 1);
+INSERT INTO `student` VALUES (2016014009, '熊二', '男', '自动化', '自1601', '2016', '13113109809', '2016', 3, '信息学院', 1);
+INSERT INTO `student` VALUES (2016014010, '琪亚娜', '女', '机械', '机1701', '2016', '13113109809', '2016', 4, '信息学院', 1);
+INSERT INTO `student` VALUES (2016014011, '芽衣', '女', '机械', '机1602', '2016', '13113109809', '2016', 4, '信息学院', 1);
+INSERT INTO `student` VALUES (2016014012, '布洛妮娅', '女', '机械', '机1702', '2016', '13113109809', '2016', 4, '信息学院', 1);
+INSERT INTO `student` VALUES (2016014274, '王艺琳', '女', '计算机科学与技术', '计科1601', '2016', '12345678910', '2016', 1, '信息科学与技术学院', 1);
+INSERT INTO `student` VALUES (2016014302, '高谦', '男', '计算机科学与技术', '计科1601', '2016', '15801209263', '2016', 1, '信息科学与技术学院', 1);
+INSERT INTO `student` VALUES (2016015013, '卡莲', '女', '机械', '枪1401', '2016', '13113109809', '2016', 4, '信息学院', 1);
+INSERT INTO `student` VALUES (2016015014, '蔡徐坤', '女', '数学', '数1401', '2016', '13113109809', '2016', 5, '理学院', 3);
+INSERT INTO `student` VALUES (2016015015, '吴亦凡', '男', '数学', '数1301', '2016', '13113109809', '2016', 5, '理学院', 3);
+INSERT INTO `student` VALUES (2016015016, '八重樱', '女', '数学', '数0901', '2016', '13113109809', '2016', 5, '理学院', 3);
+INSERT INTO `student` VALUES (2016015018, '符华', '女', '数学', '数1201', '2016', '13113109809', '2016', 5, '理学院', 3);
+INSERT INTO `student` VALUES (2016015019, '灰太狼', '男', '数学', '数1301', '2016', '13113109809', '2016', 5, '理学院', 3);
+INSERT INTO `student` VALUES (2016015020, '喜羊羊', '男', '数学', '数1301', '2016', '13113109809', '2016', 5, '理学院', 3);
+INSERT INTO `student` VALUES (2016015021, '懒羊羊', '男', '数学', '数1301', '2016', '13113109809', '2016', 5, '理学院', 3);
 
 -- ----------------------------
 -- Table structure for teacher
@@ -295,6 +323,8 @@ CREATE TABLE `teacher`  (
 INSERT INTO `teacher` VALUES (1000000000, '杨卫星', '女', '10086', 'mail', 1, '图书馆', '讲师');
 INSERT INTO `teacher` VALUES (1000000001, '王一多', '男', '10088', 'mail', 1, '办公室', '讲师');
 INSERT INTO `teacher` VALUES (1000000002, '陈雪峰', '女', '10010', 'mail', 2, '英语调研室', '讲师');
+INSERT INTO `teacher` VALUES (2014014302, '谦谦君', '男', '10088', 'mail', 1, '图书馆', '教授');
+INSERT INTO `teacher` VALUES (2015014302, '假装坏', '男', '10088', 'mail', 1, '校长办公室', '教授');
 
 -- ----------------------------
 -- Table structure for user
@@ -311,6 +341,8 @@ CREATE TABLE `user`  (
 -- ----------------------------
 -- Records of user
 -- ----------------------------
+INSERT INTO `user` VALUES (2014014302, '19970329', 1, 1);
+INSERT INTO `user` VALUES (2015014302, '19970329', 2, 1);
 INSERT INTO `user` VALUES (2016014274, '123456', 0, 1);
 INSERT INTO `user` VALUES (2016014302, '19970329', 0, 1);
 
